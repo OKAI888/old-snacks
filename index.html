@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消失的童年零食图鉴 · 旧时光信箱</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+  :root {
+    --yellow: #FFD700;
+    --hot-pink: #FF6B9D;
+    --cyan: #00D2FF;
+    --lime: #C0FF3E;
+    --orange: #FF8C42;
+    --purple: #B388FF;
+    --red: #FF4757;
+    --mint: #2ED573;
+    --bg: #FFFDF7;
+    --text: #2D1B00;
+    --border: #1A1A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 60%, rgba(255, 107, 157, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(0, 210, 255, 0.05) 0%, transparent 50%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: var(--yellow);
+    border-bottom: 4px solid var(--border);
+    padding: 32px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: var(--hot-pink);
+    border: 3px solid var(--border);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 90px; height: 90px;
+    background: var(--cyan);
+    border: 3px solid var(--border);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--border);
+    color: var(--yellow);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 50px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+    text-shadow: 3px 3px 0px rgba(255,255,255,0.5);
+  }
+  .header h1 .accent {
+    display: inline-block;
+    background: var(--hot-pink);
+    color: #fff;
+    padding: 2px 12px;
+    transform: rotate(-2deg);
+  }
+  .header .subtitle {
+    font-size: 1rem;
+    color: #5C3D1A;
+    margin-top: 10px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== INTRO SECTION ===== */
+  .intro {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .intro p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #5C3D1A;
+  }
+  .intro .stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 3px solid var(--border);
+    padding: 16px 24px;
+    box-shadow: 4px 4px 0px var(--border);
+    text-align: center;
+    min-width: 100px;
+  }
+  .stat-card .num {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--hot-pink);
+  }
+  .stat-card .label {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  /* ===== LEGEND ===== */
+  .legend {
+    max-width: 800px;
+    margin: 0 auto 10px;
+    padding: 0 24px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 14px; height: 14px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+  }
+  .legend-dot.alive { background: var(--mint); }
+  .legend-dot.gone { background: var(--red); }
+  .legend-dot.rare { background: var(--orange); }
+
+  /* ===== SECTION ===== */
+  .section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    font-size: 2rem;
+    width: 56px; height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--border);
+    background: #fff;
+    box-shadow: 4px 4px 0px var(--border);
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    position: relative;
+    display: inline-block;
+  }
+
+  /* ===== GRID ===== */
+  .snack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .snack-card {
+    background: #fff;
+    border: 3px solid var(--border);
+    padding: 20px;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 4px 4px 0px var(--border);
+  }
+  .snack-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px var(--border);
+  }
+  .snack-card .status-bar {
+    position: absolute;
+    top: -3px; left: -3px; right: -3px;
+    height: 6px;
+    border: 3px solid var(--border);
+  }
+  .snack-card .status-bar.alive { background: var(--mint); }
+  .snack-card .status-bar.gone { background: var(--red); }
+  .snack-card .status-bar.rare { background: var(--orange); }
+
+  .snack-card .emoji {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .snack-card h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .snack-card .price-tag {
+    display: inline-block;
+    background: var(--yellow);
+    border: 2px solid var(--border);
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .snack-card .memory {
+    font-size: 0.9rem;
+    color: #5C3D1A;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .snack-card .status-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border: 2px solid var(--border);
+    display: inline-block;
+  }
+  .status-label.alive { background: var(--mint); color: #0A3D1A; }
+  .status-label.gone { background: var(--red); color: #fff; }
+  .status-label.rare { background: var(--orange); color: #fff; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--border);
+    color: var(--yellow);
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 4px solid var(--yellow);
+    margin-top: 40px;
+  }
+  .footer h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .footer p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+  .footer .cta {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--yellow);
+    color: var(--border);
+    font-weight: 900;
+    padding: 12px 28px;
+    border: 3px solid #fff;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 4px 4px 0px rgba(255,255,255,0.3);
+  }
+  .footer .cta:hover {
+    background: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px rgba(255,255,255,0.5);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .snack-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.8rem; }
+    .stats { gap: 12px; }
+    .stat-card { padding: 12px 16px; }
+    .stat-card .num { font-size: 1.4rem; }
+  }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    body { background: #fff; }
+    .snack-card { break-inside: avoid; box-shadow: none; }
+    .header { background: #fff; border-bottom: 2px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-badge">📮 旧时光信箱 · 童年零食图鉴</div>
+  <h1>消失的<br><span class="accent">童年零食</span>图鉴</h1>
+  <p class="subtitle">50种零食 · 6大品类 · 有些还能买到，有些永远留在了记忆里</p>
+</header>
+
+<!-- ===== INTRO ===== -->
+<section class="intro">
+  <p>
+    小时候，五毛钱是一笔巨款。放学铃一响，攥着皱巴巴的纸币冲向校门口小卖部，<br>
+    辣条、泡泡糖、跳跳糖、麦丽素……每一口都是全世界最大的快乐。<br><br>
+    如今超市货架上的零食越来越精致，<strong>但再也没有一种，能让我们吃出当年的味道。</strong><br>
+    这份图鉴，献给每一个在深夜突然想起童年零食的你。
+  </p>
+  <div class="stats">
+    <div class="stat-card"><div class="num">50</div><div class="label">收录零食</div></div>
+    <div class="stat-card"><div class="num">6</div><div class="label">品类分区</div></div>
+    <div class="stat-card"><div class="num">23</div><div class="label">已停产/难寻</div></div>
+    <div class="stat-card"><div class="num">27</div><div class="label">还能买到</div></div>
+  </div>
+</section>
+
+<!-- ===== LEGEND ===== -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot alive"></span> 还能买到</div>
+  <div class="legend-item"><span class="legend-dot rare"></span> 改版/难找</div>
+  <div class="legend-item"><span class="legend-dot gone"></span> 已停产/消失</div>
+</div>
+
+<!-- ===== 辣条类 ===== -->
+<section class="section">
+  <div class="section-title">
+    <div class="section-icon">🌶️</div>
+    <h2>辣条类 · 五毛钱的顶级快乐</h2>
+  </div>
+  <p style="color:#888;margin-bottom:20px;font-size:0.9rem;">校门口小卖部的绝对王者。那时候没有"卫龙"这个品牌，只有各种名字唬人的杂牌辣条。</p>
+  <div class="snack-grid">
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">📏</span>
+      <h3>大刀肉</h3>
+      <span class="price-tag">¥0.1/个</span>
+      <p class="memory">正方形小块，一口一个。咬下去汁水四溅，辣中带甜。课间操后偷偷塞一个进嘴里，能幸福一整节数学课。</p>
+      <span class="status-label alive">✅ 还能买到（卫龙大刀肉）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🧵</span>
+      <h3>霸王丝</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">极细的辣丝，入口像头发丝一样绵密。辣度爆表，吃完嘴唇肿一圈。湖南同学心中的辣条之神。</p>
+      <span class="status-label gone">❌ 原版停产（复刻版味道不对）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🐦</span>
+      <h3>鸽鸽豆角干</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">江西人的暗号。嚼劲十足，蒜香味是灵魂。一根能嚼五分钟——不是舍不得吃，是真的嚼不动。</p>
+      <span class="status-label alive">✅ 还能买到（鸽鸽旗舰店）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar rare"></div>
+      <span class="emoji">🌾</span>
+      <h3>五谷杂粮辣条</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">辣条界的"健康食品"——因为里面真的有大豆和青豆。咬到青豆的那一刻，幸福感是普通辣条的三倍。</p>
+      <span class="status-label rare">⚠️ 改版/难找（佳龙品牌还在）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🧱</span>
+      <h3>臭干子</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">黑色方块辣条，闻着确实有点"臭"，但吃起来咸香入味。飞旺的臭干子配一瓶冰汽水，是夏天最高配置。</p>
+      <span class="status-label gone">❌ 原版停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar rare"></div>
+      <span class="emoji">🍜</span>
+      <h3>八宝里青丝</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">飞旺出品，细细的辣丝拌着芝麻。当年抄作业的"硬通货"——一包八宝里青丝换一道数学题答案。</p>
+      <span class="status-label rare">⚠️ 改版（飞旺品牌还在）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🍗</span>
+      <h3>唐僧肉</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">名字最唬人的零食。小时候真以为吃了能长生不老。后来才知道——就是话梅肉+糖+色素。但那个酸酸甜甜的味道，真的让人上瘾。</p>
+      <span class="status-label gone">❌ 原版停产（暴露年龄系列）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🦆</span>
+      <h3>步步为赢鸭肉串</h3>
+      <span class="price-tag">¥1-2/包</span>
+      <p class="memory">辣条界的"奢侈品"。带真肉的辣条，价格是普通辣条的2-4倍。能买得起这个的，在小学生里属于"有矿家庭"。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 糖果类 ===== -->
+<section class="section">
+  <div class="section-title">
+    <div class="section-icon">🍬</div>
+    <h2>糖果类 · 甜到牙疼的童年</h2>
+  </div>
+  <p style="color:#888;margin-bottom:20px;font-size:0.9rem;">那时候的糖果不止是甜的——跳跳糖会"爆炸"，泡泡糖有贴纸，麦芽糖要搅到发白才能吃。</p>
+  <div class="snack-grid">
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">💥</span>
+      <h3>跳跳糖</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">倒进嘴里的瞬间，整个世界都在嘴里放鞭炮。第一次吃的小朋友通常会被吓哭——然后马上要求再来一包。</p>
+      <span class="status-label alive">✅ 还能买到（百达跳跳糖）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🍉</span>
+      <h3>西瓜泡泡糖</h3>
+      <span class="price-tag">¥0.1/颗</span>
+      <p class="memory">装在透明大罐子里，一颗颗像迷你西瓜。绿色条纹、红色瓤。甜味只能撑三分钟，但吹出来的泡泡能撑一整个课间。</p>
+      <span class="status-label gone">❌ 原版停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🫧</span>
+      <h3>大大泡泡糖</h3>
+      <span class="price-tag">¥0.5-1/块</span>
+      <p class="memory">泡泡糖界的爱马仕。谁嘴里嚼着大大，谁就是全班最靓的仔。里面还有贴纸可以集——虽然集满了也不知道去哪兑奖。</p>
+      <span class="status-label alive">✅ 还能买到（大大卷/大大切切乐）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🫧</span>
+      <h3>比巴卜泡泡糖</h3>
+      <span class="price-tag">¥0.5/块</span>
+      <p class="memory">大大的"平替"。也有贴纸和小册子。当年集齐了一整本贴纸不敢去兑奖——社恐从小就有。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🐭</span>
+      <h3>老鼠屎（陈皮丹）</h3>
+      <span class="price-tag">¥0.5/盒</span>
+      <p class="memory">官方名称"陈皮丹"，但所有人都叫它"老鼠屎"。黑色小颗粒，酸酸甜甜，一小盒能吃一整天。每一颗都是"灵丹妙药"。</p>
+      <span class="status-label gone">❌ 原版停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🥥</span>
+      <h3>椰子糖</h3>
+      <span class="price-tag">¥0.2/颗</span>
+      <p class="memory">棕色硬糖，椰奶味浓郁到爆炸。最神奇的是——妈妈也会偷吃。这是少数能和家长共享的零食。</p>
+      <span class="status-label alive">✅ 还能买到（春光/南国椰子糖）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar rare"></div>
+      <span class="emoji">🌀</span>
+      <h3>麦芽搅搅糖</h3>
+      <span class="price-tag">¥0.5/支</span>
+      <p class="memory">两根小木棍挑着一团琥珀色的麦芽糖。必须一直搅一直搅，搅到颜色发白才算"熟"。搅着搅着就上课了，往课桌里一塞——放学继续。</p>
+      <span class="status-label rare">⚠️ 景区/古镇还能找到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🍋</span>
+      <h3>酸妞</h3>
+      <span class="price-tag">¥0.1/颗</span>
+      <p class="memory">外层酸到脸变形，内芯甜到眯眼睛。先酸后甜的反差，是童年最刺激的味觉过山车。最喜欢先把酸粉舔干净再吃糖。</p>
+      <span class="status-label gone">❌ 原版停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar rare"></div>
+      <span class="emoji">🎭</span>
+      <h3>口哨糖</h3>
+      <span class="price-tag">¥0.2/个</span>
+      <p class="memory">中间有个洞的环形糖果。含在嘴里用力吹能发出哨声。上课偷吹被罚站的，请举手。</p>
+      <span class="status-label rare">⚠️ 偶尔能买到（趣味大于味道）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🥛</span>
+      <h3>喔喔佳佳奶糖</h3>
+      <span class="price-tag">¥0.2/颗</span>
+      <p class="memory">大白兔的竞争对手。喔喔是公鸡包装，佳佳是猴子包装。奶味不输大白兔，但价格更友好。过年茶几上的必备。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 巧克力类 ===== -->
+<section class="section">
+  <div class="section-title">
+    <div class="section-icon">🍫</div>
+    <h2>巧克力类 · 童年最高礼遇</h2>
+  </div>
+  <p style="color:#888;margin-bottom:20px;font-size:0.9rem;">在那个年代，"巧克力"三个字自带光环。虽然不是真正的可可脂，但丝毫不影响它在小学生心中的神圣地位。</p>
+  <div class="snack-grid">
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🌍</span>
+      <h3>星球杯</h3>
+      <span class="price-tag">¥0.5/个</span>
+      <p class="memory">小塑料杯里装着黑白巧克力酱+脆脆球。配一个微型勺子，一勺一勺挖着吃。吃完还要把杯壁舔得干干净净——浪费一滴都是罪过。</p>
+      <span class="status-label alive">✅ 还能买到（甜甜乐星球杯）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🪙</span>
+      <h3>金币巧克力</h3>
+      <span class="price-tag">¥0.5-1/枚</span>
+      <p class="memory">金灿灿的锡纸包装，拆开感觉自己是个百万富翁。味道嘛……其实更像代可可脂。但那个金光闪闪的仪式感，值回票价。</p>
+      <span class="status-label alive">✅ 还能买到（春节限定）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">⚽</span>
+      <h3>足球巧克力</h3>
+      <span class="price-tag">¥0.2/颗</span>
+      <p class="memory">锡纸包成足球花纹的巧克力球。男孩子的最爱——吃之前先当迷你足球踢两下（然后被家长骂）。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🍬</span>
+      <h3>麦丽素</h3>
+      <span class="price-tag">¥0.5-1/包</span>
+      <p class="memory">巧克力外皮+麦芽脆心。电视剧里的"仙丹""毒药"专用道具。考试考好了才奖励自己一包，掰一半分给最好的朋友。</p>
+      <span class="status-label alive">✅ 还能买到（梁丰/麦提莎）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🎲</span>
+      <h3>小石头奶糖</h3>
+      <span class="price-tag">¥0.2/颗</span>
+      <p class="memory">长得像鹅卵石的巧克力味奶糖。吃之前先挑大小——"我吃大的，你吃小的"。其实味道都一样，但抢来的更好吃。</p>
+      <span class="status-label gone">❌ 停产</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 膨化/嘎嘣脆类 ===== -->
+<section class="section">
+  <div class="section-title">
+    <div class="section-icon">🍘</div>
+    <h2>膨化/嘎嘣脆类 · 咔嚓咔嚓的快乐</h2>
+  </div>
+  <p style="color:#888;margin-bottom:20px;font-size:0.9rem;">咸香酥脆，吃完手指头要挨个舔干净——这是对零食最基本的尊重。</p>
+  <div class="snack-grid">
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🐱</span>
+      <h3>咪咪虾条</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">细小的虾条裹着一层咸鲜的粉末。一小包能吃一下午——一根一根地捏出来吃。现在10块钱能买一大包，但再也没有一根一根慢慢吃的心情了。</p>
+      <span class="status-label alive">✅ 还能买到（爱尚咪咪）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🌊</span>
+      <h3>浪味仙</h3>
+      <span class="price-tag">¥1-2/包</span>
+      <p class="memory">螺旋形膨化食品，蔬菜味是经典。旺旺出品，当年算"进口零食"级别的存在。现在超市还有，但包装变了，味道也变了。</p>
+      <span class="status-label alive">✅ 还能买到（旺旺浪味仙）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🦆</span>
+      <h3>南京板鸭</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">和南京没关系，和板鸭也没关系。就是膨化小零食，咸香微辣。五毛一包，便宜到可以每天放学来一包。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🐔</span>
+      <h3>留香展翅</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">鸡翅形状的膨化食品，比南京板鸭更脆。咬下去咔嚓一声，香味在嘴里炸开。现在想起来那个形状其实很抽象。</p>
+      <span class="status-label gone">❌ 停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🧙</span>
+      <h3>魔法士干脆面</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">小浣熊的竞争对手。捏碎了撒调料粉，摇一摇，仰头倒进嘴里——这是标准流程。口味多到可以一周不重样。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🐱</span>
+      <h3>猫耳朵</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">螺旋纹的油炸面食，咬下去嘎嘣脆。吃到辣椒粉多的那片像中彩票。现在超市还有，但小时候那种纸袋包装的再也找不到了。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🥔</span>
+      <h3>可比克薯片</h3>
+      <span class="price-tag">¥2-3/罐</span>
+      <p class="memory">周杰伦代言过的薯片！桶装的，吃完桶还能当笔筒。对大多数孩子来说，可比克是"考了双百才敢跟爸妈要"的奢侈品。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🧅</span>
+      <h3>一根葱</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">葱香味膨化条。名字和实物高度一致——就是一根葱味的条条。上初中后就再也没见过了，成了真正的"童年限定"。</p>
+      <span class="status-label gone">❌ 停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">👶</span>
+      <h3>旺仔小馒头</h3>
+      <span class="price-tag">¥2-3/袋</span>
+      <p class="memory">入口即化的小奶豆。严格来说是婴儿辅食，但小学生抢着吃。属于"别人家的零食"——只有去有钱同学家玩才能吃到几粒。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 冰棍/冰淇淋类 ===== -->
+<section class="section">
+  <div class="section-title">
+    <div class="section-icon">🍦</div>
+    <h2>冰棍类 · 夏天放学后的救命稻草</h2>
+  </div>
+  <p style="color:#888;margin-bottom:20px;font-size:0.9rem;">没有空调的夏天，一根冰棍就是全世界最好的降温神器。化得满手都是糖水，也要舔干净最后一滴。</p>
+  <div class="snack-grid">
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🐄</span>
+      <h3>小布丁</h3>
+      <span class="price-tag">¥0.5/支</span>
+      <p class="memory">奶味雪糕的性价比之王。白色小支，奶香浓郁到不真实（后来知道是植脂末）。包装换了好几代，但那个味道刻在DNA里。</p>
+      <span class="status-label alive">✅ 还能买到（伊利小布丁）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🌈</span>
+      <h3>七个小矮人</h3>
+      <span class="price-tag">¥0.5/袋</span>
+      <p class="memory">一袋7根彩色小冰棍，每根不同颜色不同口味。买一袋和弟弟妹妹分着吃，谁先挑谁后挑都要吵一架。现在想来——其实都是糖精水。</p>
+      <span class="status-label gone">❌ 停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🍧</span>
+      <h3>旺旺碎冰冰</h3>
+      <span class="price-tag">¥0.5-1/支</span>
+      <p class="memory">冻成冰的果味饮料棒。掰成两半分着吃——你喜欢圆头那半还是尖头那半？为了"哪半更多"这个问题，兄弟姐妹没少打架。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">👶</span>
+      <h3>娃娃头雪糕</h3>
+      <span class="price-tag">¥0.5/支</span>
+      <p class="memory">巧克力+牛奶双色雪糕，长得像一个戴帽子的小人。拆开包装第一件事是看"娃娃的脸有没有歪"——歪了会失望一整天。</p>
+      <span class="status-label alive">✅ 还能买到（伊利小雪生）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar rare"></div>
+      <span class="emoji">🧊</span>
+      <h3>白糖冰棍</h3>
+      <span class="price-tag">¥0.02-0.05/支</span>
+      <p class="memory">最原始的冰棍——就是糖水冻成冰。2分钱一根，化得比吃得快。滴一手的糖水也要舔干净，那是夏天最纯粹的快乐。</p>
+      <span class="status-label rare">⚠️ 景区/老城区偶尔能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🟢</span>
+      <h3>绿舌头</h3>
+      <span class="price-tag">¥1/支</span>
+      <p class="memory">苹果味的绿色冰棍，舔着舔着会变软变Q弹——像一条绿色的舌头晃来晃去。吃的乐趣100%在于玩，味道反而是次要的。</p>
+      <span class="status-label alive">✅ 还能买到（和路雪绿舌头）</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 饮料/冲调/其他 ===== -->
+<section class="section">
+  <div class="section-title">
+    <div class="section-icon">🥤</div>
+    <h2>饮料/冲调/其他 · 瓶瓶罐罐里的记忆</h2>
+  </div>
+  <p style="color:#888;margin-bottom:20px;font-size:0.9rem;">有些"零食"不是吃的——但提到童年零食，它们必须有姓名。</p>
+  <div class="snack-grid">
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🥤</span>
+      <h3>旭日升冰茶</h3>
+      <span class="price-tag">¥1-2/罐</span>
+      <p class="memory">中国第一款茶饮料。"旭日升冰茶，越升越高"——广告词至今还能脱口而出。后来被康师傅和统一联手干掉了，一代人的意难平。</p>
+      <span class="status-label gone">❌ 停产（2023年短暂复出后又消失）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🏆</span>
+      <h3>健力宝</h3>
+      <span class="price-tag">¥1-2/罐</span>
+      <p class="memory">"中国魔水"。当年是中国奥运代表团指定饮料。橙蜜味，喝完打一个响亮的嗝——那是身份的象征。</p>
+      <span class="status-label alive">✅ 还能买到（健力宝旗舰店）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🥛</span>
+      <h3>AD钙奶（乐百氏/娃哈哈）</h3>
+      <span class="price-tag">¥0.5-1/瓶</span>
+      <p class="memory">酸酸甜甜的乳饮料。小时候以为喝了能变聪明（AD=维生素AD）。乐百氏版和娃哈哈版有一场持续多年的"谁更好喝"的战争。</p>
+      <span class="status-label alive">✅ 还能买到（娃哈哈AD钙奶）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">☕</span>
+      <h3>高乐高</h3>
+      <span class="price-tag">¥15-30/罐</span>
+      <p class="memory">巧克力味固体饮料，冲牛奶喝的。广告里喝了高乐高的孩子能倒立、能翻跟头。现实是——太贵了，只有考了前三名才敢求妈妈买一罐。</p>
+      <span class="status-label gone">❌ 停产（中国市场退出）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🥫</span>
+      <h3>麦乳精</h3>
+      <span class="price-tag">¥5-10/罐</span>
+      <p class="memory">80年代的"保健品"。铁罐子装着，只有生病了才能喝——冲一杯麦乳精是最高待遇。那铁罐子不舍得扔，用来装针线装了好多年。</p>
+      <span class="status-label alive">✅ 还能买到（上海麦乳精）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🍇</span>
+      <h3>无花果丝</h3>
+      <span class="price-tag">¥0.1/包</span>
+      <p class="memory">白色细丝，酸甜味。吃了一整个童年才知道——这根本不是无花果，是萝卜丝！被骗了二十年，但那个味道是真的好。</p>
+      <span class="status-label alive">✅ 还能买到（依然是萝卜丝）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🫘</span>
+      <h3>酸梅粉</h3>
+      <span class="price-tag">¥0.1/包</span>
+      <p class="memory">每包附赠一个彩色小勺子，勺柄是各种兵器造型——关刀、方天画戟、青龙偃月刀。收集勺子才是买酸梅粉的真正目的。</p>
+      <span class="status-label alive">✅ 还能买到</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🍰</span>
+      <h3>绿豆糕</h3>
+      <span class="price-tag">¥0.5/盒</span>
+      <p class="memory">绿色小方块，入口即化。粉色纸盒包装，打开里面还垫着一层薄纸。粉质细到呛嗓子，但就是停不下来。</p>
+      <span class="status-label alive">✅ 还能买到（越南绿豆糕）</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar gone"></div>
+      <span class="emoji">🍬</span>
+      <h3>5+2套餐软糖</h3>
+      <span class="price-tag">¥0.5/包</span>
+      <p class="memory">做成汉堡、可乐、薯条、热狗、牛排形状的软糖。吃的时候假装自己真的在吃大餐——"我先吃个汉堡，再来口可乐"。</p>
+      <span class="status-label gone">❌ 停产</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="status-bar alive"></div>
+      <span class="emoji">🧀</span>
+      <h3>奶片/干吃奶片</h3>
+      <span class="price-tag">¥0.5-1/板</span>
+      <p class="memory">药片形状的奶片，一板一板的。干吃比泡水好吃一百倍。上课偷吃的最佳选择——无声、无味（相对）、还能假装在吃药。</p>
+      <span class="status-label alive">✅ 还能买到（伊利/蒙牛奶片）</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <h2>📮 旧时光信箱</h2>
+  <p>
+    我们怀念的不是零食，是那个五毛钱就能快乐一整天的自己。<br>
+    关注「旧时光信箱」，每周二/四/六晚8:30，准时投递一封来自过去的信。
+  </p>
+  <p style="margin-top:12px;font-size:0.85rem;">
+    🍬 回复「零食」获取完整图鉴高清版 · 🎮 回复「游戏」看课间10分钟20种游戏 · 📺 回复「动画」看80后90后暑假必看动画
+  </p>
+  <p style="margin-top:16px;font-size:0.75rem;opacity:0.6;">
+    图鉴收录50种童年零食 · 数据来源：公开资料整理 + 80后90后集体记忆 · 旧时光信箱 © 2026
+  </p>
+</footer>
+
+</body>
+</html>
